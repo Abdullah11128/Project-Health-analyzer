@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPulse AI - التحليل الطبي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <h2 class="text-xl font-bold text-gray-800">MedPulse AI</h2>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="dashboard.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">الرئيسية</a>
+                            <a href="#" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">التقارير</a>
+                            <a href="#" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">المكتبة الطبية</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-sm text-gray-600">مرحباً, زائر</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            <div class="px-4 py-6 sm:px-0">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-800">تحليل جديد</h2>
+                        <p class="text-sm text-gray-500 mt-1">قم بتعبئة بيانات المريض وتحميل التقارير الطبية لبدء التحليل</p>
+                    </div>
+                    <form id="analysisForm" class="p-6 space-y-6">
+                        <!-- Patient Information -->
+                        <fieldset class="border-b pb-4">
+                            <legend class="text-lg font-semibold text-gray-800 mb-2">معلومات المريض</legend>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="patientName" class="block text-sm font-medium text-gray-700 mb-1">اسم المريض</label>
+                                    <input type="text" id="patientName" name="patientName" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="patientId" class="block text-sm font-medium text-gray-700 mb-1">رقم الملف الطبي</label>
+                                    <input type="text" id="patientId" name="patientId" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="patientAge" class="block text-sm font-medium text-gray-700 mb-1">العمر</label>
+                                    <input type="number" id="patientAge" name="patientAge" required min="0"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="patientGender" class="block text-sm font-medium text-gray-700 mb-1">الجنس</label>
+                                    <select id="patientGender" name="patientGender" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">اختر الجنس</option>
+                                        <option value="ذكر">ذكر</option>
+                                        <option value="أنثى">أنثى</option>
+                                        <option value="آخر">آخر</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="examinationDate" class="block text-sm font-medium text-gray-700 mb-1">تاريخ الفحص</label>
+                                    <input type="date" id="examinationDate" name="examinationDate" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="dateOfBirth" class="block text-sm font-medium text-gray-700 mb-1">تاريخ الميلاد</label>
+                                    <input type="date" id="dateOfBirth" name="dateOfBirth" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Vital Signs -->
+                        <fieldset class="border-b pb-4">
+                            <legend class="text-lg font-semibold text-gray-800 mb-2">العلامات الحيوية</legend>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="bloodPressure" class="block text-sm font-medium text-gray-700 mb-1">الضغط الدموي (مثال: 120/80)</label>
+                                    <input type="text" id="bloodPressure" name="bloodPressure" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="heartRate" class="block text-sm font-medium text-gray-700 mb-1">معدل النبض (نبضة/دقيقة)</label>
+                                    <input type="number" id="heartRate" name="heartRate" required min="0"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="respiratoryRate" class="block text-sm font-medium text-gray-700 mb-1">معدل التنفس (نفس/دقيقة)</label>
+                                    <input type="number" id="respiratoryRate" name="respiratoryRate" required min="0"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="temperature" class="block text-sm font-medium text-gray-700 mb-1">درجة الحرارة (°م)</label>
+                                    <input type="number" id="temperature" name="temperature" required step="0.1"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="oxygenSaturation" class="block text-sm font-medium text-gray-700 mb-1">تشبع الأكسجين (%)</label>
+                                    <input type="number" id="oxygenSaturation" name="oxygenSaturation" required min="0" max="100"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- File Upload for OCR -->
+                        <fieldset class="border-b pb-4">
+                            <legend class="text-lg font-semibold text-gray-800 mb-2">تحميل التقارير الطبية (للتحليل الذكي)</legend>
+                            <div class="space-y-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    سحب وإفلات الملفات هنا أو اضغط لتحديد الملفات
+                                </label>
+                                <div class="flex items-center justify-between w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <div class="flex space-x-3">
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l4-4m0 0l4 4m-4-4H3m11 5l-3-3m0 0l3-3m-3 3h10"></path>
+                                        </svg>
+                                        <span id="fileLabel" class="text-sm text-gray-600">اختر ملفات (PDF, JPG, PNG)</span>
+                                    </div>
+                                    <span id="fileCount" class="text-sm text-gray-500">0 ملفات</span>
+                                </div>
+                                <input type="file" id="medicalFiles" name="medicalFiles" multiple accept=".pdf,.jpg,.jpeg,.png"
+                                    class="hidden">
+                                <p class="mt-2 text-sm text-gray-500">
+                                    الحد الأقصى للحجم: 10 ميجابايت لكل fichier. الأنواع المدعومة: PDF, JPG, PNG
+                                </p>
+                            </div>
+                        </fieldset>
+
+                        <!-- Medical History -->
+                        <fieldset class="border-b pb-4">
+                            <legend class="text-lg font-semibold text-gray-800 mb-2">التاريخ المرضي</legend>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="pastConditions" class="block text-sm font-medium text-gray-700 mb-1">التاريخ المرضي السابق</label>
+                                    <textarea id="pastConditions" name="pastConditions" rows="3"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                </div>
+                                <div>
+                                    <label for="allergies" class="block text-sm font-medium text-gray-700 mb-1">الحساسية المعروفة</label>
+                                    <input type="text" id="allergies" name="allergies"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="currentMedications" class="block text-sm font-medium text-gray-700 mb-1">الأدوية الحالية</label>
+                                    <textarea id="currentMedications" name="currentMedications" rows="3"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                </div>
+                                <div>
+                                    <label for="familyHistory" class="block text-sm font-medium text-gray-700 mb-1">التاريخ العائلي</label>
+                                    <textarea id="familyHistory" name="familyHistory" rows="3"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-medium text-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                id="submitButton">
+                                تحليل البيانات الذكي
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center text-sm text-gray-500">
+            <span>MedPulse AI © 2026</span>
+            <span>جميع الحقوق محفوظة</span>
+        </div>
+    </footer>
+
+    <script>
+        // File upload handling
+        const fileInput = document.getElementById('medicalFiles');
+        const fileLabel = document.getElementById('fileLabel');
+        const fileCount = document.getElementById('fileCount');
+
+        fileInput.addEventListener('change', () => {
+            const fileCountNum = fileInput.files.length;
+            if (fileCountNum === 0) {
+                fileLabel.textContent = 'سحب وإفلات الملفات هنا أو اضغط لتحديد الملفات';
+                fileCount.textContent = '0 ملفات';
+            } else {
+                fileLabel.textContent = `${fileCountNum} ملف تم اختيارها`;
+                fileCount.textContent = `${fileCountNum} ملفات`;
+            }
+        });
+
+        // Form submission
+        const form = document.getElementById('analysisForm');
+        const submitButton = document.getElementById('submitButton');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Disable button and show loading state
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<span class="flex items-center justify-center space-x-2"><svg class="h-5 w-5 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>جاري التحليل...</span>';
+            
+            try {
+                // Collect form data
+                const formData = new FormData(form);
+                
+                // Build the JSON payload for the backend
+                const reportData = {
+                    patient_name: formData.get('patientName'),
+                    patient_id: formData.get('patientId'),
+                    patient_age: parseInt(formData.get('patientAge')),
+                    patient_gender: formData.get('patientGender'),
+                    examination_date: formData.get('examinationDate'),
+                    date_of_birth: formData.get('dateOfBirth'),
+                    vital_signs: {
+                        blood_pressure: formData.get('bloodPressure'),
+                        heart_rate: parseInt(formData.get('heartRate')),
+                        respiratory_rate: parseInt(formData.get('respiratoryRate')),
+                        temperature: parseFloat(formData.get('temperature')),
+                        oxygen_saturation: parseInt(formData.get('oxygenSaturation'))
+                    },
+                    lab_results: [  // Simplified - in a real app, you'd have a more complex structure
+                        {
+                            name: "نتائج الفحص المخبري",
+                            tests: []  // Would be populated from file OCR or manual entry
+                        }
+                    ],
+                    medical_history: {
+                        past_conditions: formData.get('pastConditions'),
+                        allergies: formData.get('allergies'),
+                        current_medications: formData.get('currentMedications'),
+                        family_history: formData.get('familyHistory')
+                    },
+                    risk_assessment: {
+                        overall_level: "متوسط",  // Would be determined by AI
+                        factors: []
+                    },
+                    lifestyle_recommendations: {
+                        nutrition: [],
+                        lifestyle: []
+                    },
+                    sports_metrics: null  // Would be populated if sports data is provided
+                };
+                
+                // For demo, we'll simulate by sending data to backend
+                // In real app, we would send files to backend for OCR
+                
+                const response = await fetch('/upload-and-analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                        // No Authorization header needed now
+                    },
+                    body: JSON.stringify(reportData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('فشل في التحليل');
+                }
+                
+                const result = await response.json();
+                
+                // Store the report ID and redirect to view report
+                localStorage.setItem('lastReportId', result.id);
+                window.location.href = `report.html?id=${result.id}`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ أثناء التحليل. يرجى المحاولة مرة أخرى.');
+            } finally {
+                // Re-enable button
+                submitButton.disabled = false;
+                submitButton.textContent = 'تحليل البيانات الذكي';
+            }
+        });
+    </script>
+</body>
+</html>
